@@ -1,0 +1,6 @@
+{
+  "include": ["./lib"],
+  "compilerOptions": {
+    "types": ["node"]
+  }
+}
