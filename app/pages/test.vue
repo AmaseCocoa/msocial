@@ -32,20 +32,20 @@ function postCreated(arg1: string) {
 </script>
 
 <template>
-    <div class="flex rounded-lg p-3 bg-white">
-        <div class="w-full h-full">
-            <div class="flex flex-col h-full">
-                <VScroll :data="data">
-                    <template #top>
-                        <PostForm @post-created="postCreated" />
-                    </template>
-                    <template #default="{ data: { data, index }}">
-                        <Post :user="userData" :key="data.id" v-if="data">
-                            {{ data.content }}
-                        </Post>
-                    </template>
-                </VScroll>
-            </div>
-        </div>
+    <div class="flex flex-col flex-1 min-h-0 overflow-clip rounded-lg bg-white">
+        <VScroll :data="data">
+            <template #top>
+                <div class="p-3">
+                    <PostForm @post-created="postCreated" />
+                </div>
+            </template>
+            <template #default="{ data: { data } }">
+                <div class="p-3">
+                    <Post :user="userData" :key="data.id" v-if="data">
+                        {{ data.content }}
+                    </Post>
+                </div>
+            </template>
+        </VScroll>
     </div>
 </template>

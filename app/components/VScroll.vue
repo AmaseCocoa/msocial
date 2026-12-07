@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="T">
-import { ref, computed } from 'vue';
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 import { useVirtualizer } from '@tanstack/vue-virtual';
 
 const props = defineProps<{
@@ -9,11 +9,30 @@ const props = defineProps<{
 }>();
 
 const elemRef = ref<HTMLElement | null>(null);
+const topRef = ref<HTMLElement | null>(null);
+const topHeight = ref(0);
+let topResizeObserver: ResizeObserver | undefined;
+
+onMounted(() => {
+    const topElement = topRef.value;
+    if (!topElement) return;
+
+    const measureTop = () => {
+        topHeight.value = topElement.getBoundingClientRect().height;
+    };
+
+    measureTop();
+    topResizeObserver = new ResizeObserver(measureTop);
+    topResizeObserver.observe(topElement);
+});
+
+onBeforeUnmount(() => topResizeObserver?.disconnect());
 
 const virtualizerOptions = computed(() => ({
     count: props.data.length,
     getScrollElement: () => elemRef.value,
     estimateSize: () => 220,
+    scrollMargin: topHeight.value,
 }));
 
 const virtualizer = useVirtualizer(virtualizerOptions);
@@ -29,9 +48,12 @@ const getCurrentData = (index: number) => {
 <template>
     <div
         ref="elemRef"
-        class="overflow-y-auto h-full min-h-0"
+        class="overflow-y-auto overscroll-contain flex-1 min-h-0"
         :class="props.containerClass"
     >
+        <div v-if="$slots.top" ref="topRef">
+            <slot name="top" />
+        </div>
         <div
             :style="{
                 height: `${totalSize}px`,
@@ -50,10 +72,9 @@ const getCurrentData = (index: number) => {
                     top: 0,
                     left: 0,
                     width: '100%',
-                    transform: `translateY(${row.start}px)`,
+                    transform: `translateY(${row.start - topHeight}px)`,
                 }"
             >
-                <slot name="top" v-if="row.index === 0" />
                 <slot :data="{ data: getCurrentData(row.index), index: row.index }" />
             </div>
         </div>
