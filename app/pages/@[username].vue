@@ -24,7 +24,7 @@ const data: ComputedRef<Post[]> = computed(() => (Array.from({ length: 100 }).ma
 </script>
 
 <template>
-    <div class="rounded-lg p-3 bg-white">
+    <div class="rounded-lg pb-3 bg-white">
         <div class="relative w-full">
             <div id="header">
                 <img src="https://ak-store.amase.cc/misskey/2844167b-f564-4b88-a36b-5226c4f5de92.webp"
