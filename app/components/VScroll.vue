@@ -4,6 +4,7 @@ import { useVirtualizer } from '@tanstack/vue-virtual';
 
 const props = defineProps<{
     data: T[],
+    getItemKey?: (item: T) => string | number,
     containerClass?: string,
     itemClass?: string
 }>();
@@ -28,12 +29,16 @@ onMounted(() => {
 
 onBeforeUnmount(() => topResizeObserver?.disconnect());
 
-const virtualizerOptions = computed(() => ({
-    count: props.data.length,
-    getScrollElement: () => elemRef.value,
-    estimateSize: () => 220,
-    scrollMargin: topHeight.value,
-}));
+const virtualizerOptions = computed(() => {
+    const { data, getItemKey } = props;
+    return {
+        count: data.length,
+        getScrollElement: () => elemRef.value,
+        estimateSize: () => 220,
+        scrollMargin: topHeight.value,
+        getItemKey: getItemKey && ((index: number) => getItemKey(data[index]!)),
+    };
+});
 
 const virtualizer = useVirtualizer(virtualizerOptions);
 
