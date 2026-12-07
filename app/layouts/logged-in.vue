@@ -1,12 +1,15 @@
-<script setup lang="ts">
-import { IconBell, IconHome, IconPencil } from '@tabler/icons-vue';
-
-</script>
+<script setup lang="ts"></script>
 
 <template>
-    <div class="flex gap-2 w-full">
-        <div class="w-full">
-            <slot />
+    <div class="w-full h-screen bg-gray-200">
+        <div class="grid grid-cols-7 justify-center p-3 h-full">
+            <div class="col-span-2"></div>
+            <div class="col-span-3 p-3 h-full">
+                <div class="flex flex-col gap-2 h-full">
+                    <slot />
+                </div>
+            </div>
+            <div class="col-span-2"></div>
         </div>
     </div>
 </template>

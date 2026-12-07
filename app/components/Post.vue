@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconHeart } from '@tabler/icons-vue';
+import { IconHeart, IconMessageCircle } from '@tabler/icons-vue';
 
 const { user } = defineProps<{
     user: {
@@ -11,7 +11,7 @@ const { user } = defineProps<{
 </script>
 
 <template>
-    <div class="grid p-3 border-b">
+    <div class="grid p-3">
         <div class="flex gap-2 justify-start w-full">
             <img :src="user.avatarUrl" class="h-15 rounded-full" />
             <div class="flex flex-col py-1">
@@ -26,8 +26,8 @@ const { user } = defineProps<{
                     </div>
                     <div class="flex gap-3 pt-2 text-gray-400 items-center">
                         <div class="flex gap-1 items-center">
-                            <IconHeart :size="18" />
-                            <span>10</span>
+                            <IconMessageCircle :size="18" />
+                            <span>0</span>
                         </div>
                         <div class="flex gap-1 items-center">
                             <IconHeart :size="18" />

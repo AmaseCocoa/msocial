@@ -34,9 +34,9 @@ function postCreated(arg1: string) {
 </script>
 
 <template>
-    <div class="flex justify-center h-full">
-        <div class="fixed w-130 border-l border-r h-full">
-            <div class="flex flex-col">
+    <div class="rounded-lg p-3 bg-white">
+        <div class="w-full h-full">
+            <div class="flex flex-col ">
                 <VList :data="data" style="height: 100vh" #default="{ item, index }">
                     <PostForm v-if="index === 0" @post-created="postCreated" />
                     <Post :user="userData" :key="item.id">
@@ -44,7 +44,6 @@ function postCreated(arg1: string) {
                     </Post>
                 </VList>
             </div>
-
         </div>
     </div>
 </template>

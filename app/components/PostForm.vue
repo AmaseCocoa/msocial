@@ -13,9 +13,12 @@ async function createPost() {
 </script>
 
 <template>
-    <div class="w-full h-49 border-b border-t py-3">
-        <textarea class="w-full h-33 bg-white resize-none p-2" placeholder="What's happened?"
+    <div class="w-full h-49 border-b py-3">
+        <div class="flex p-2">
+            <img src="https://github.com/AmaseCocoa.png" class="h-13 rounded-full" />
+            <textarea class="w-full h-32 bg-white resize-none p-2 focus:outline-none" placeholder="What's happened?"
             v-model="postContent"></textarea>
+        </div>
         <div class="flex gap-2 px-2">
             <div class="ml-auto">
                 <button class="py-1 px-5 rounded-full border border-blue-300 text-blue-300"
