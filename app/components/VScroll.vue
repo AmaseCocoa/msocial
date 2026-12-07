@@ -7,6 +7,7 @@ const props = defineProps<{
     getItemKey?: (item: T) => string | number,
     containerClass?: string,
     itemClass?: string
+    listClass?: string
 }>();
 
 const elemRef = ref<HTMLElement | null>(null);
@@ -65,6 +66,7 @@ const getCurrentData = (index: number) => {
                 width: '100%',
                 position: 'relative',
             }"
+            :class="props.listClass"
         >
             <div
                 v-for="row in virtualRows"
@@ -77,7 +79,7 @@ const getCurrentData = (index: number) => {
                     top: 0,
                     left: 0,
                     width: '100%',
-                    transform: `translateY(${row.start - topHeight}px)`,
+                    transform: `translateY(${row.start - topHeight}px)`
                 }"
             >
                 <slot :data="{ data: getCurrentData(row.index), index: row.index }" />

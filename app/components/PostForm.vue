@@ -13,7 +13,7 @@ async function createPost() {
 </script>
 
 <template>
-    <div class="w-full h-49 border-b py-3">
+    <div class="w-full h-49 py-3">
         <div class="flex p-2">
             <img src="https://github.com/AmaseCocoa.png" class="h-13 rounded-full" />
             <textarea class="w-full h-32 bg-white resize-none p-2 focus:outline-none" placeholder="What's happened?"

@@ -28,15 +28,15 @@ function postCreated(content: string) {
 </script>
 
 <template>
-    <div class="flex flex-col flex-1 min-h-0 overflow-clip rounded-lg bg-white">
+    <div class="flex flex-col flex-1 min-h-0 overflow-clip">
         <VScroll :data="data" :get-item-key="getPostKey">
             <template #top>
-                <div class="p-3">
+                <div class="rounded-lg bg-white p-3">
                     <PostForm @post-created="postCreated" />
                 </div>
             </template>
             <template #default="{ data: { data } }">
-                <div class="p-3">
+                <div class="mt-2 rounded-lg bg-white p-2">
                     <Post :user="userData" v-if="data">
                         {{ data.content }}
                     </Post>
